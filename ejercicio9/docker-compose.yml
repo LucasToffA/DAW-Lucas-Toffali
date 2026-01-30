@@ -1,0 +1,30 @@
+service:
+  php:
+    build: ./php
+    ports:
+      - "8000:80"
+    volumes:
+      - scripts:/var/www/html
+    depends_on:
+      -db
+  db:
+    build: ./bbdd
+    container_name: base_datos
+    ports:
+      - 4000:3306
+    restart: always
+    volumes:
+      - datos_db:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=naranco
+  pma:
+    image: phpmyadmin
+    environment:
+      - PMA_HOST=db
+    ports:
+      - "9000:80"
+    depends_on:
+      -db
+volumes:
+  scripts:
+  datos_db:
